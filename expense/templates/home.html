@@ -1,0 +1,284 @@
+{% extends "base.html"%}
+{%block title%}NOVA EXPENCES{%endblock%}
+{% include "nav.html" %}
+{%block body%}
+
+<style>
+  @import url('https://fonts.googleapis.com/css?family=Lato&display=swap');
+ 
+ :root {
+   --box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+ }
+ 
+ * {
+   box-sizing: border-box;
+ }
+ 
+ body {
+        background: linear-gradient(120deg, #ffffff, #fcd7a7, #f5ca7f, #ffcd76);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        margin: 0;
+        font-family: 'Lato', sans-serif;
+        background-image: url('/media/bghome.png');
+        /* background-repeat: no-repeat; */
+        /* background-size: ; */
+        
+  }
+ 
+ header {
+   background: aliceblue;
+   
+   color: #000000;
+   text-align: center;
+   height: 140px;
+   width: 100%;
+   font-family: cursive;
+ }
+ 
+ .container {
+   margin: 30px auto;
+   width: 350px;
+ }
+ 
+ h1 {
+   letter-spacing: 1px;
+   margin: 0;
+ }
+ 
+ h3 {
+   border-bottom: 1px solid #bbb;
+   padding-bottom: 10px;
+   margin: 40px 0 10px;
+ }
+ 
+ h4 {
+   margin: 0;
+   text-transform: uppercase;
+ }
+ 
+ .inc-exp-container {
+   background-color: #fff;
+   border-radius: 10px;
+   box-shadow: var(--box-shadow);
+   padding: 20px;
+   display: flex;
+   justify-content: space-between;
+   margin: 20px 0;
+ }
+ 
+ .inc-exp-container > div {
+   flex: 1;
+   text-align: center;
+ }
+ 
+ .inc-exp-container > div:first-of-type {
+   border-right: 1px solid #dedede;
+ }
+ 
+ .money {
+   font-size: 20px;
+   letter-spacing: 1px;
+   margin: 5px 0;
+ }
+ 
+ .money.plus {
+   color: #2ecc71;
+ }
+ 
+ .money.minus {
+   color: #c0392b;
+ }
+ 
+ label {
+   display: inline-block;
+   margin: 10px 0;
+ }
+ 
+ input[type='text'],
+ input[type='number'] {
+   border: 1px solid #dedede;
+   border-radius: 5px;
+   display: block;
+   font-size: 16px;
+   padding: 10px;
+   width: 100%;
+ }
+ 
+ .btn {
+   cursor: pointer;
+   /* background-color: #0366D6; */
+   background-color: rgb(39, 117, 191);
+   box-shadow: var(--box-shadow);
+   color: #fff;
+   border: 0;
+   display: block;
+   font-size: 16px;
+   margin: 10px 0 30px;
+   padding: 10px;
+   width: 100%;
+ }
+ .btn:hover {
+    background-color: rgb(0, 159, 146);; /* Background color on hover */
+    color: #ffffff; /* Text color on hover */
+  }
+ 
+ .btn:focus,
+ .delete-btn:focus {
+   outline: 0;
+ }
+ 
+ .list {
+   list-style-type: none;
+   padding: 0;
+   margin-bottom: 40px;
+ }
+ 
+ .list li {
+   background-color: #fff;
+   box-shadow: var(--box-shadow);
+   color: #333;
+   display: flex;
+   justify-content: space-between;
+   position: relative;
+   padding: 10px;
+   margin: 10px 0;
+ }
+ 
+ .list li.plus {
+   border-right: 5px solid #2ecc71;
+ }
+ 
+ .list li.minus {
+   border-right: 5px solid #c0392b;
+ }
+ 
+ .delete-btn {
+   cursor: pointer;
+   background-color: #e74c3c;
+   border: 0;
+   color: #fff;
+   font-size: 20px;
+   line-height: 20px;
+   padding: 2px 5px;
+   position: absolute;
+   top: 50%;
+   left: 0;
+   transform: translate(-100%, -50%);
+   opacity: 0;
+   transition: opacity 0.3s ease;
+ }
+ 
+ .list li:hover .delete-btn {
+   opacity: 1;
+ }
+ .foot{
+   width: 1520px;
+ }
+ a:link {
+  /* color: green; */
+  background-color: transparent;
+  text-decoration: none;
+ }
+
+</style>
+   
+  
+   <header>
+      <h2>Expense Tracker</h2>
+      {% include "nav.html" %}
+   </header>
+
+   
+   <div class="container">
+      <h4>Your Balance</h4>
+      <h1 id="balance">&#8377;{{ profile.balance }}</h1>
+      <!-- <input type="text" id="text" placeholder="Enter balance..." /> -->
+      <!-- <h4>Edit Balance</h4> -->
+      <!-- <form id="edit-balance-form" method="post">
+        {% csrf_token %}
+        <div class="form-control">
+          <label for="balance">Balance</label>
+          <input type="number" id="balance" name="balance" placeholder="Enter new balance..." />
+        </div>
+        <button class="btn" type="submit" name="action" value="edit_balance">Update Balance</button>
+      </form> -->
+
+
+      <div class="inc-exp-container">
+          <!-- <div>
+              <h4>Income</h4>
+              <p id="money-plus" class="money plus">+${{profile.income}}</p>
+          </div> -->
+          <div>
+              <h4>Expense</h4>
+              <p id="money-minus" class="money minus">-&#8377;{{ profile.expenses }}</p>
+          </div>
+      </div>
+      <a href="{% url 'balance_view'%}"><button class="btn">EDIT</button></a>
+      <div>
+        <ul class="list" class="list">
+           <li>{{ start_date }} 
+              <span>{{ end_date }}</span>   
+           </li>    
+        </ul>
+      </div>
+      <a href="{% url 'see_view' %}"><button class="btn">SEARCH</button></a>
+      <ul>
+        {% for item in items %}
+            <li>{{ item.your_field }}</li>
+        {% endfor %}
+      </ul>
+   
+      <h3>History</h3>
+      <ul id="list" class="list">
+        
+           {% for exp in expenses %}
+           <a href="{% url 'info_view'%}"><li class="{% if exp.you_give > 0 %}minus{% else %}plus{% endif %}">
+               {{ exp.name }}
+               
+               <span>
+                   {% if exp.you_give > 0 %}
+                   -&#8377;{{ exp.you_give }}
+                   {% else %}
+                   +&#8377;{{ exp.you_get }}
+                   {% endif %}
+               </span>
+               
+           </li></a>
+           <!-- <p>Created at: {{ exp.created_at }}</p> -->
+           <p>Update at: {{ exp.updated_at }}</p>
+           {% endfor %}
+      </ul>
+   
+      <h3>Add new transaction</h3>
+      <form id="form" method="post">
+        {% csrf_token %}
+          <div class="form-control">
+              <label for="text">Name</label>
+              <input type="text" id="text" name="name" placeholder="Enter name of transaction..." required />
+          </div>
+          <div class="form-control">
+              <label for="amount">YOU GAVE <br />
+              </label>
+              <input type="number" name="loss" id="amount" placeholder="Enter amount..." />
+          </div>
+          <div class="form-control">
+            <label for="amount">YOU GOT <br />
+            </label>
+            <input type="number" id="amount" name="profit" placeholder="Enter amount..." />
+         </div>
+          <div >
+              <label for="text">Description</label>
+              <input type="text" id="text" name="description" placeholder="Enter name of transaction..." required/>
+          </div>
+          <button class="btn" type="submit" >Add transaction</button>
+      </form>
+   </div>
+<div class="foot">
+{%include "footer.html"%}
+</div>
+{% endblock %}

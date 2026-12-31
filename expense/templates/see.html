@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{%block title%}{{expenses.name}}{%endblock%}
+{% block body %}
+{% include "nav.html" %}
+<style>
+    body{
+        background :linear-gradient(120deg, #edef6e 10%, #e9c600 100%);
+        background-image: url('/media/bghome.png');
+
+    }
+    .d-flex{
+        align-items: center;
+        display: flex;
+        padding-left: 40%;
+        margin-top: 6%;
+    }
+    .form-control me-2{
+        border-radius: 30px;
+        box-shadow: 0 12px 20px rgba(0, 0, 0.2, 0.9);
+        border: 0px;
+    }
+</style>
+<form class="d-flex" id="sea" method="post" >
+    {% csrf_token %}
+    <input class="form-control me-2" name="name" type="search" placeholder="Search" aria-label="Search" style="height: 60px; width: 300px; padding: auto;box-shadow: 0 12px 20px rgba(0, 0, 0.2, 0.9);border-radius: 25px;" required>
+    <button class="btn btn-outline-success" type="submit">Search</button>
+    
+</form>
+
+
+{%endblock%}

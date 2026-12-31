@@ -1,0 +1,61 @@
+
+{% extends "base.html" %}
+{%block title%}{{expenses.name}}{% endblock %}
+{% block body %}
+{% include "nav.html" %}
+<style>
+    body{
+        background-image: url('/media/bghome.png');
+    
+     
+    }
+    #sear{
+        margin-left: 46%;
+        height: 40px;
+        width: 200px;
+        color: rgb(0, 13, 24);
+        margin-top:2%;
+        font-family:fantasy;
+        /* display: flex;
+        flex-direction: column;
+        justify-content: center; */
+        
+    }
+    #expense{
+        margin-left: 35%;
+        height: 600px;
+        width: 500px;
+        margin-top: 4%;
+        background-color:aliceblue;
+        border-radius: 30px;
+        box-shadow: 0 12px 20px rgba(0, 0, 0.2, 0.9);
+        /* display: flex;
+        flex-direction: column;
+        justify-content: center; 
+         */
+    }
+    /* .search{
+        margin-left: 35%;
+        height: 690px;
+        width: 500px;
+        margin-top: 7%;
+        background-color: aliceblue;
+    
+    } */
+    
+    
+    </style>
+
+    <h1 id="sear">Search Results</h1>
+    <div class="search">
+    <ul id="expense">
+        {% for expense in expenses %}
+            <li><h2>{{ expense.name }}</h2></li>
+            <li><h2><p>expenses</p></h2>{{ expense.you_give }}</li>  
+            <li><h2><p>earning</p></h2>{{ expense.you_get }}</li> 
+            <li><h2><p>discription</p></h2>{{ expense.description }}</li><hr>
+        {% endfor %}
+    </ul></div>
+    
+{%endblock%}
+    

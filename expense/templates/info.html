@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Update Balance{% endblock %}
+{% include "nav.html" %}
+{% block body %}
+{% include "nav.html" %}
+<style>
+    .head{
+        align-items: center;
+        margin-top: 3%;
+        color: rgb(0, 0, 0);
+    }
+    body{
+        background :linear-gradient(120deg, #edef6e 10%, #e9c600 100%);
+        text-align: center;
+        background-image: url('/media/bghome.png');
+        /* margin-top: 2%; */
+ 
+    }
+    /* .form-control{
+        background :linear-gradient(120deg, #edef6e 10%, #e9c600 100%);
+
+    } */
+    .container{
+        background-color: white;
+        width: 400px;
+        margin-top: 5%;
+        border-radius: 30px;
+        box-shadow: 0 12px 20px rgba(0, 0, 0.2, 0.9);
+    }
+
+</style>
+
+
+<header>
+    <h2 class="head">Update Your Balance and Expenses</h2>
+</header>
+
+<div class="container">
+    <!-- <h4>Your Balance</h4>
+    <h1 id="balance">&#8377;{{ profile.balance }}</h1> -->
+
+    <h4>Edit Balance</h4>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-control">
+            <label for="expenses">NAME</label>
+            <input type="text" id="name" name="name" value="{{ expenses.name }}" placeholder="Enter new name..." step="0.01" />
+        </div>
+        <div class="form-control">
+            <label for="balance">YOU_GIVE</label>
+            <input type="number" id="you_give" name="you_give" value="{{ expenses.you_give }}" placeholder="Enter new you_give..." step="0.01" />
+        </div>
+        <div class="form-control">
+            <label for="expenses">YOU_GET</label>
+            <input type="number" id="you_get" name="you_get" value="{{ expenses.you_get }}" placeholder="Enter new you_get..." step="0.01" />
+        </div>
+        <button class="btn" type="submit">Update</button>
+        <button class="btn" type="submit" name="delete">Delete</button>
+
+    </form>
+</div>
+
+{% endblock %}
